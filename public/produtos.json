@@ -1,0 +1,64 @@
+{
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Camiseta de Algodão Orgânico",
+      "categoria": "roupas",
+      "preco": 29.99,
+      "imagem": "/organic-cotton-t-shirt-sustainable-fashion.png",
+      "descricao": "100% algodão orgânico, produzida eticamente",
+      "sustentavel": true,
+      "tags": ["Orgânico", "Comércio Justo"]
+    },
+    {
+      "id": 2,
+      "nome": "Kit Escova de Dente de Bambu",
+      "categoria": "cuidados-pessoais",
+      "preco": 12.99,
+      "imagem": "/bamboo-toothbrush-eco-friendly-dental-care.png",
+      "descricao": "Cabo de bambu biodegradável, cerdas macias",
+      "sustentavel": true,
+      "tags": ["Biodegradável", "Zero Waste"]
+    },
+    {
+      "id": 3,
+      "nome": "Power Bank Solar",
+      "categoria": "tecnologia",
+      "preco": 49.99,
+      "imagem": "/solar-power-bank-renewable-energy-device.png",
+      "descricao": "Carregamento solar portátil para seus dispositivos",
+      "sustentavel": true,
+      "tags": ["Energia Solar", "Energia Renovável"]
+    },
+    {
+      "id": 4,
+      "nome": "Garrafa de Vidro Reciclado",
+      "categoria": "casa",
+      "preco": 24.99,
+      "imagem": "/recycled-glass-water-bottle-sustainable-hydration.png",
+      "descricao": "Feita com 100% vidro reciclado",
+      "sustentavel": true,
+      "tags": ["Reciclado", "Reutilizável"]
+    },
+    {
+      "id": 5,
+      "nome": "Creme Facial Natural",
+      "categoria": "cuidados-pessoais",
+      "preco": 34.99,
+      "imagem": "/natural-face-cream-organic-skincare.png",
+      "descricao": "Ingredientes orgânicos, livre de crueldade",
+      "sustentavel": true,
+      "tags": ["Orgânico", "Cruelty-Free"]
+    },
+    {
+      "id": 6,
+      "nome": "Mochila de Cânhamo",
+      "categoria": "roupas",
+      "preco": 79.99,
+      "imagem": "/hemp-backpack-sustainable-fashion-accessory.png",
+      "descricao": "Construção durável em fibra de cânhamo",
+      "sustentavel": true,
+      "tags": ["Cânhamo", "Durável"]
+    }
+  ]
+}

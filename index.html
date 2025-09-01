@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrend - Produtos Sustentáveis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fffe;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0d9488, #059669);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .cart-button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .cart-button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc2626;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filters {
+            background: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .filter-content {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #0d9488;
+        }
+
+        .category-filter {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .category-filter:focus {
+            outline: none;
+            border-color: #0d9488;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .product-description {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #059669;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #0d9488;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #0f766e;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: #059669;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #f3f4f6;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .cart-footer {
+            padding: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .checkout-btn:hover {
+            background: #047857;
+        }
+
+        .checkout-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #0d9488;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .checkout-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 1001;
+            width: 90%;
+            max-width: 500px;
+            display: none;
+        }
+
+        .checkout-modal.show {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0d9488;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .success-message, .error-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                width: 100vw;
+                right: -100vw;
+            }
+            
+            .filter-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-input {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🌱 EcoTrend</div>
+                <button class="cart-button" onclick="toggleCart()">
+                    🛒 Carrinho
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="filters">
+        <div class="container">
+            <div class="filter-content">
+                <input type="text" class="search-input" id="searchInput" placeholder="Buscar produtos...">
+                <select class="category-filter" id="categoryFilter">
+                    <option value="">Todas as categorias</option>
+                    <option value="roupas">Roupas</option>
+                    <option value="cuidados-pessoais">Cuidados Pessoais</option>
+                    <option value="tecnologia">Tecnologia</option>
+                    <option value="casa">Casa</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Carregando produtos...</p>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </main>
+
+    <div class="overlay" id="overlay" onclick="closeCart()"></div>
+    
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" onclick="closeCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: #6b7280; padding: 2rem;">Seu carrinho está vazio</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total" id="cartTotal">Total: R$ 0,00</div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <div class="checkout-modal" id="checkoutModal">
+        <h3>Finalizar Compra</h3>
+        <form id="checkoutForm">
+            <div class="form-group">
+                <label for="customerName">Nome Completo:</label>
+                <input type="text" id="customerName" required>
+            </div>
+            <div class="form-group">
+                <label for="customerEmail">E-mail:</label>
+                <input type="email" id="customerEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="customerPhone">Telefone:</label>
+                <input type="tel" id="customerPhone" required>
+            </div>
+            <div class="form-group">
+                <label for="customerAddress">Endereço:</label>
+                <input type="text" id="customerAddress" required>
+            </div>
+            <div class="modal-buttons">
+                <button type="button" class="btn-secondary" onclick="closeCheckout()">Cancelar</button>
+                <button type="submit" class="btn-primary" id="submitOrder">Confirmar Pedido</button>
+            </div>
+        </form>
+        <div id="checkoutMessages"></div>
+    </div>
+
+    <script>
+        // Dados dos produtos
+        const produtos = [
+            {
+                id: 1,
+                nome: "Camiseta de Algodão Orgânico",
+                descricao: "Camiseta 100% algodão orgânico, produzida de forma sustentável",
+                preco: 89.90,
+                categoria: "roupas",
+                imagem: "/placeholder.svg?height=200&width=280"
+            },
+            {
+                id: 2,
+                nome: "Escova de Dente de Bambu",
+                descricao: "Escova biodegradável feita com bambu natural e cerdas vegetais",
+                preco: 15.90,
+                categoria: "cuidados-pessoais",
+                imagem: "/placeholder.svg?height=200&width=280"
+            },
+            {
+                id: 3,
+                nome: "Power Bank Solar",
+                descricao: "Carregador portátil com painel solar integrado, energia limpa",
+                preco: 159.90,
+                categoria: "tecnologia",
+                imagem: "/placeholder.svg?height=200&width=280"
+            },
+            {
+                id: 4,
+                nome: "Garrafa de Vidro Reciclado",
+                descricao: "Garrafa reutilizável feita com 100% vidro reciclado",
+                preco: 45.90,
+                categoria: "casa",
+                imagem: "/placeholder.svg?height=200&width=280"
+            },
+            {
+                id: 5,
+                nome: "Creme Facial Natural",
+                descricao: "Hidratante facial com ingredientes orgânicos e embalagem biodegradável",
+                preco: 67.90,
+                categoria: "cuidados-pessoais",
+                imagem: "/placeholder.svg?height=200&width=280"
+            },
+            {
+                id: 6,
+                nome: "Mochila de Cânhamo",
+                descricao: "Mochila resistente feita com fibra de cânhamo sustentável",
+                preco: 199.90,
+                categoria: "roupas",
+                imagem: "/placeholder.svg?height=200&width=280"
+            }
+        ];
+
+        // Estado da aplicação
+        let carrinho = [];
+        let produtosFiltrados = [];
+
+        // Carregar dados do localStorage
+        function carregarCarrinho() {
+            const carrinhoSalvo = localStorage.getItem('ecotrend-carrinho');
+            if (carrinhoSalvo) {
+                carrinho = JSON.parse(carrinhoSalvo);
+                atualizarContadorCarrinho();
+                renderizarCarrinho();
+            }
+        }
+
+        // Salvar carrinho no localStorage
+        function salvarCarrinho() {
+            localStorage.setItem('ecotrend-carrinho', JSON.stringify(carrinho));
+        }
+
+        // Simular carregamento de produtos via fetch
+        async function carregarProdutos() {
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+            
+            // Simular delay de rede
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            produtosFiltrados = [...produtos];
+            renderizarProdutos();
+            loading.style.display = 'none';
+        }
+
+        // Renderizar produtos na grid
+        function renderizarProdutos() {
+            const grid = document.getElementById('productsGrid');
+            
+            if (produtosFiltrados.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #6b7280; grid-column: 1/-1;">Nenhum produto encontrado</p>';
+                return;
+            }
+            
+            grid.innerHTML = produtosFiltrados.map(produto => `
+                <div class="product-card">
+                    <img src="${produto.imagem}" alt="${produto.nome}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">${produto.nome}</h3>
+                        <p class="product-description">${produto.descricao}</p>
+                        <div class="product-price">R$ ${produto.preco.toFixed(2).replace('.', ',')}</div>
+                        <button class="add-to-cart" onclick="adicionarAoCarrinho(${produto.id})">
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filtrar produtos
+        function filtrarProdutos() {
+            const busca = document.getElementById('searchInput').value.toLowerCase();
+            const categoria = document.getElementById('categoryFilter').value;
+            
+            produtosFiltrados = produtos.filter(produto => {
+                const matchBusca = produto.nome.toLowerCase().includes(busca) || 
+                                 produto.descricao.toLowerCase().includes(busca);
+                const matchCategoria = !categoria || produto.categoria === categoria;
+                return matchBusca && matchCategoria;
+            });
+            
+            renderizarProdutos();
+        }
+
+        // Adicionar produto ao carrinho
+        function adicionarAoCarrinho(produtoId) {
+            const produto = produtos.find(p => p.id === produtoId);
+            const itemExistente = carrinho.find(item => item.id === produtoId);
+            
+            if (itemExistente) {
+                itemExistente.quantidade++;
+            } else {
+                carrinho.push({
+                    ...produto,
+                    quantidade: 1
+                });
+            }
+            
+            salvarCarrinho();
+            atualizarContadorCarrinho();
+            renderizarCarrinho();
+        }
+
+        // Remover produto do carrinho
+        function removerDoCarrinho(produtoId) {
+            carrinho = carrinho.filter(item => item.id !== produtoId);
+            salvarCarrinho();
+            atualizarContadorCarrinho();
+            renderizarCarrinho();
+        }
+
+        // Alterar quantidade no carrinho
+        function alterarQuantidade(produtoId, novaQuantidade) {
+            if (novaQuantidade <= 0) {
+                removerDoCarrinho(produtoId);
+                return;
+            }
+            
+            const item = carrinho.find(item => item.id === produtoId);
+            if (item) {
+                item.quantidade = novaQuantidade;
+                salvarCarrinho();
+                atualizarContadorCarrinho();
+                renderizarCarrinho();
+            }
+        }
+
+        // Atualizar contador do carrinho
+        function atualizarContadorCarrinho() {
+            const contador = document.getElementById('cartCount');
+            const total = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+            contador.textContent = total;
+            contador.style.display = total > 0 ? 'flex' : 'none';
+        }
+
+        // Renderizar itens do carrinho
+        function renderizarCarrinho() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            if (carrinho.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #6b7280; padding: 2rem;">Seu carrinho está vazio</p>';
+                cartTotal.textContent = 'Total: R$ 0,00';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            cartItems.innerHTML = carrinho.map(item => `
+                <div class="cart-item">
+                    <img src="${item.imagem}" alt="${item.nome}" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.nome}</div>
+                        <div class="cart-item-price">R$ ${item.preco.toFixed(2).replace('.', ',')}</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="alterarQuantidade(${item.id}, ${item.quantidade - 1})">-</button>
+                            <span>${item.quantidade}</span>
+                            <button class="quantity-btn" onclick="alterarQuantidade(${item.id}, ${item.quantidade + 1})">+</button>
+                            <button class="quantity-btn" onclick="removerDoCarrinho(${item.id})" style="margin-left: 0.5rem; background: #fee2e2; color: #991b1b;">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            cartTotal.textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+            checkoutBtn.disabled = false;
+        }
+
+        // Controles do carrinho
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('overlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        function closeCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('overlay');
+            
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        }
+
+        // Checkout
+        function openCheckout() {
+            const modal = document.getElementById('checkoutModal');
+            const overlay = document.getElementById('overlay');
+            
+            modal.classList.add('show');
+            overlay.classList.add('show');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkoutModal');
+            const overlay = document.getElementById('overlay');
+            
+            modal.classList.remove('show');
+            overlay.classList.remove('show');
+            
+            // Limpar mensagens
+            document.getElementById('checkoutMessages').innerHTML = '';
+        }
+
+        // Processar checkout com promises
+        async function processarCheckout(dadosCliente) {
+            // Simular validação de dados
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            if (!dadosCliente.nome || !dadosCliente.email || !dadosCliente.telefone || !dadosCliente.endereco) {
+                throw new Error('Todos os campos são obrigatórios');
+            }
+            
+            // Simular processamento do pagamento
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Simular 90% de chance de sucesso
+            if (Math.random() < 0.9) {
+                return {
+                    sucesso: true,
+                    pedidoId: Math.random().toString(36).substr(2, 9).toUpperCase(),
+                    total: carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0)
+                };
+            } else {
+                throw new Error('Erro no processamento do pagamento. Tente novamente.');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filtrarProdutos);
+        document.getElementById('categoryFilter').addEventListener('change', filtrarProdutos);
+
+        document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitOrder');
+            const messagesDiv = document.getElementById('checkoutMessages');
+            
+            // Dados do formulário
+            const dadosCliente = {
+                nome: document.getElementById('customerName').value,
+                email: document.getElementById('customerEmail').value,
+                telefone: document.getElementById('customerPhone').value,
+                endereco: document.getElementById('customerAddress').value
+            };
+            
+            // Mostrar loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div style="display: inline-block; width: 16px; height: 16px; border: 2px solid #fff; border-top: 2px solid transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px;"></div>Processando...';
+            messagesDiv.innerHTML = '';
+            
+            try {
+                const resultado = await processarCheckout(dadosCliente);
+                
+                // Sucesso
+                messagesDiv.innerHTML = `
+                    <div class="success-message">
+                        <h4>Pedido realizado com sucesso! 🎉</h4>
+                        <p>Número do pedido: <strong>${resultado.pedidoId}</strong></p>
+                        <p>Total: <strong>R$ ${resultado.total.toFixed(2).replace('.', ',')}</strong></p>
+                        <p>Você receberá um e-mail de confirmação em breve.</p>
+                    </div>
+                `;
+                
+                // Limpar carrinho
+                carrinho = [];
+                salvarCarrinho();
+                atualizarContadorCarrinho();
+                renderizarCarrinho();
+                
+                // Limpar formulário
+                document.getElementById('checkoutForm').reset();
+                
+                // Fechar modal após 3 segundos
+                setTimeout(() => {
+                    closeCheckout();
+                    closeCart();
+                }, 3000);
+                
+            } catch (error) {
+                // Erro
+                messagesDiv.innerHTML = `
+                    <div class="error-message">
+                        <h4>Erro no checkout ❌</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                // Restaurar botão
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Confirmar Pedido';
+            }
+        });
+
+        // Inicializar aplicação
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarCarrinho();
+            carregarProdutos();
+        });
+    </script>
+</body>
+</html>
